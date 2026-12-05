@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+actor "Пользователь" as U
+participant "UI (web)" as UI
+participant "BookingController" as BC
+participant "BookingService" as BS
+participant "CryptoService\n(KMS/Vault)" as CS
+database "БД" as DB
+
+U -> UI : выбрать дату/интервал
+UI -> BC : GET /rooms?date&slot
+BC -> BS : findFreeRooms(date, slot)
+BS -> DB : SELECT rooms WHERE free
+DB --> BS : список
+BS --> BC : список
+BC --> UI : 200 OK (список)
+UI --> U : отобразить список
+
+U -> UI : выбрать переговорную, подтвердить
+UI -> BC : POST /bookings {roomId, slot, userId}
+BC -> BS : createBooking(...)
+BS -> DB : BEGIN; проверка конфликта
+
+alt слот занят
+  DB --> BS : конфликт
+  BS --> BC : ConflictException
+  BC --> UI : 409 Conflict + ближайшие слоты
+  UI --> U : сообщение о конфликте
+else слот свободен
+  BS -> CS : encrypt(ПДн)
+  CS --> BS : ciphertext
+  BS -> DB : INSERT booking (ПДн в зашифр. виде)
+  BS -> DB : INSERT audit_log
+  DB --> BS : OK
+  BS --> BC : BookingCreated
+  BC --> UI : 201 Created
+  UI --> U : подтверждение
+end
+@enduml
