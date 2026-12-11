@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" agent="draw.io" version="24.0.0">
+  <diagram name="Диаграмма классов" id="sb-class-booking">
+    <mxGraphModel dx="1520" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="920" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;org.springframework.web::&lt;br&gt;ResponseEntityExceptionHandler&lt;/b&gt;&lt;hr&gt;# logger : Log&lt;hr&gt;# handleExceptionInternal(ex : Exception,&lt;br&gt;   body : Object, status : HttpStatus) : ResponseEntity" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#DCEEFB;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="35" y="28" width="395" height="117.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;securebooking::web::BookingExceptionHandler&lt;/b&gt;&lt;hr&gt;- slotSuggester : SlotSuggester&lt;hr&gt;+ «create» BookingExceptionHandler(suggester : SlotSuggester)&lt;br&gt;+ handleConflict(ex : SlotConflictException) : ResponseEntity&lt;br&gt;+ handleLimitExceeded(ex : LimitExceededException) : ResponseEntity" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="35" y="222" width="395" height="124.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;securebooking::web::BookingController&lt;/b&gt;&lt;hr&gt;- bookingService : BookingService&lt;br&gt;- validator : SlotValidator&lt;hr&gt;+ «create» BookingController(service : BookingService,&lt;br&gt;   validator : SlotValidator)&lt;br&gt;+ getFreeRooms(date : LocalDate, slot : TimeSlot) : List&lt;RoomDto&gt;&lt;br&gt;+ createBooking(req : BookingRequest) : ResponseEntity&lt;br&gt;+ cancelBooking(id : Long, principal : UserPrincipal) : ResponseEntity" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="35" y="452" width="395" height="172.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;securebooking::booking::SlotValidator&lt;/b&gt;&lt;hr&gt;&lt;u&gt;+ WORK_START_HOUR : Integer = 8&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ WORK_END_HOUR : Integer = 20&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ MAX_HORIZON_DAYS : Integer = 30&lt;/u&gt;&lt;hr&gt;+ validateRange(date : LocalDate, slot : TimeSlot) : void&lt;br&gt;+ isCancelAllowed(start : Instant, isAdmin : Boolean) : Boolean" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="35" y="718" width="395" height="140.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;securebooking::booking::BookingService&lt;/b&gt;&lt;hr&gt;&lt;u&gt;+ MAX_ACTIVE_BOOKINGS : Integer = 5&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ CONFIRM_TIMEOUT_MIN : Integer = 30&lt;/u&gt;&lt;br&gt;- bookingRepo : BookingRepository&lt;br&gt;- cryptoService : CryptoService&lt;br&gt;- auditLogger : AuditLogService&lt;br&gt;- clock : Clock&lt;hr&gt;+ «create» BookingService(repo, crypto, audit, clock)&lt;br&gt;+ findFreeRooms(date : LocalDate, slot : TimeSlot) : List&lt;RoomDto&gt;&lt;br&gt;+ createBooking(cmd : CreateBookingCmd) : Booking&lt;br&gt;+ confirmBooking(id : Long, adminId : Long) : Booking&lt;br&gt;+ cancelBooking(id : Long, actor : UserPrincipal) : void&lt;br&gt;+ suggestNearestSlots(roomId : Long, date : LocalDate) : List&lt;TimeSlot&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="28" width="415" height="252.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="«interface»&lt;br&gt;&lt;b&gt;securebooking::crypto::CryptoService&lt;/b&gt;&lt;hr&gt;+ encryptPersonalData(plain : PersonalData) : Ciphertext&lt;br&gt;+ decryptPersonalData(cipher : Ciphertext) : PersonalData" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#DCEEFB;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="385" width="415" height="111.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;securebooking::crypto::VaultCryptoService&lt;/b&gt;&lt;hr&gt;&lt;u&gt;+ ALGORITHM : String = &quot;AES-256-GCM&quot;&lt;/u&gt;&lt;br&gt;- keyAlias : String&lt;br&gt;- kmsClient : KmsVaultClient&lt;hr&gt;+ «create» VaultCryptoService(client : KmsVaultClient, alias : String)&lt;br&gt;+ encryptPersonalData(plain : PersonalData) : Ciphertext&lt;br&gt;+ decryptPersonalData(cipher : Ciphertext) : PersonalData" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="540" width="415" height="156.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;vault::kms::KmsVaultClient&lt;/b&gt;&lt;hr&gt;- timeoutMs : Integer = 2000&lt;hr&gt;+ encrypt(keyId : String, data : Byte[]) : Byte[] {final}&lt;br&gt;+ decrypt(keyId : String, cipher : Byte[]) : Byte[] {final}" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#DCEEFB;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="748" width="415" height="108.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;securebooking::audit::AuditLogService&lt;/b&gt;&lt;hr&gt;- auditRepo : AuditLogRepository&lt;hr&gt;+ «create» AuditLogService(repo : AuditLogRepository)&lt;br&gt;+ logCreated(bookingId : Long, userId : Long) : void&lt;br&gt;+ logConfirmed(bookingId : Long, adminId : Long) : void&lt;br&gt;+ logCancelled(bookingId : Long, actorId : Long) : void" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="28" width="395" height="140.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="«interface»&lt;br&gt;&lt;b&gt;org.springframework.data::JpaRepository&lt;/b&gt;&lt;hr&gt;+ findById(id : Long) : Optional&lt;T&gt;&lt;br&gt;+ save(entity : T) : T" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#DCEEFB;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="224" width="395" height="111.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="«interface»&lt;br&gt;&lt;b&gt;securebooking::booking::BookingRepository&lt;/b&gt;&lt;hr&gt;+ countActiveByUserId(userId : Long) : Long&lt;br&gt;+ existsOverlappingSlot(roomId : Long, slot : TimeSlot) : Boolean&lt;br&gt;+ findExpiredPending(before : Instant) : List&lt;Booking&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#DCEEFB;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="378" width="395" height="127.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;securebooking::booking::Booking&lt;/b&gt;&lt;hr&gt;- id : Long&lt;br&gt;- roomId : Long&lt;br&gt;- userId : Long&lt;br&gt;- date : LocalDate&lt;br&gt;- slot : TimeSlot&lt;br&gt;- encryptedPii : Byte[]&lt;br&gt;- status : BookingStatus = CREATED&lt;br&gt;- createdAt : Instant&lt;hr&gt;+ «create» Booking(roomId, userId, date, slot, encryptedPii)&lt;br&gt;+ submitForConfirmation() : void&lt;br&gt;+ confirm() : void&lt;br&gt;+ cancel(now : Instant, isAdmin : Boolean) : void&lt;br&gt;+ complete() : void" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="565" width="395" height="268.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="" style="startArrow=none;endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="232.5" y="222" as="sourcePoint"/>
+            <mxPoint x="232.5" y="145.0" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="" style="startArrow=none;endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1287.5" y="378" as="sourcePoint"/>
+            <mxPoint x="1287.5" y="335.0" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="" style="startArrow=none;endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="767.5" y="540" as="sourcePoint"/>
+            <mxPoint x="767.5" y="496.0" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="- bookingService" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="497" as="sourcePoint"/>
+            <mxPoint x="560" y="178" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="495" y="497"/>
+              <mxPoint x="495" y="178"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" value="- validator" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="232.5" y="624.0" as="sourcePoint"/>
+            <mxPoint x="232.5" y="718" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="«use»" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="232.5" y="452" as="sourcePoint"/>
+            <mxPoint x="232.5" y="346.0" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="- cryptoService" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="767.5" y="280.0" as="sourcePoint"/>
+            <mxPoint x="767.5" y="385" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="- kmsClient" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="767.5" y="696.0" as="sourcePoint"/>
+            <mxPoint x="767.5" y="748" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="- auditLogger" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="975" y="90" as="sourcePoint"/>
+            <mxPoint x="1090" y="90" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" value="- bookingRepo" style="startArrow=diamondThin;startFill=0;startSize=12;endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="975" y="223" as="sourcePoint"/>
+            <mxPoint x="1090" y="433" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1042" y="223"/>
+              <mxPoint x="1042" y="433"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="«use»" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1287.5" y="505.0" as="sourcePoint"/>
+            <mxPoint x="1287.5" y="565" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="«use»" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="975" y="263" as="sourcePoint"/>
+            <mxPoint x="1090" y="660" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1002" y="263"/>
+              <mxPoint x="1002" y="660"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
