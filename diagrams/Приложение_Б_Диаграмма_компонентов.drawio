@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" agent="draw.io" version="24.0.0">
+  <diagram name="Диаграмма компонентов" id="sb-component-booking">
+    <mxGraphModel dx="1480" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="680" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Бронирование в системе SecureBooking" style="shape=umlFrame;whiteSpace=wrap;html=1;width=310;height=32;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="18" width="1440" height="644" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Веб-браузер&lt;br&gt;(интерфейс расписания)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="56" y="108" width="250" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Обратный прокси&lt;br&gt;(nginx, HTTPS / TLS)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="56" y="310" width="250" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Сертификаты TLS&lt;br&gt;(fullchain.pem, privkey.pem)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="56" y="514" width="250" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="Конфигурация правил и БД&lt;br&gt;(application.yml, BR-01..BR-05)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="435" y="108" width="265" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="Веб-контроллер бронирований&lt;br&gt;(BookingController / MVC)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="435" y="310" width="265" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Криптосервис (KMS / Vault)&lt;br&gt;(AES-256-GCM, ключи ПДн)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="835" y="46" width="265" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="Сервис бронирования&lt;br&gt;и транзакций (BookingService)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="835" y="210" width="265" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="Служба аудита бронирований&lt;br&gt;(AuditLogService / SLF4J)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="835" y="456" width="265" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="База данных&lt;br&gt;PostgreSQL 16&lt;br&gt;(booking, rooms, audit_log)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="198" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Системный журнал&lt;br&gt;Logback&lt;br&gt;(/var/log/securebooking)" style="shape=module;jettyWidth=8;jettyHeight=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="446" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="IHttpsBooking" style="endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="181.0" y="209" as="sourcePoint"/>
+            <mxPoint x="181.0" y="305" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="IHttpBookingApi" style="endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="311" y="358" as="sourcePoint"/>
+            <mxPoint x="430" y="358" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="IBookingService" style="endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="768" y="264" as="sourcePoint"/>
+            <mxPoint x="830" y="264" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="IAuditService" style="endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="768" y="506" as="sourcePoint"/>
+            <mxPoint x="830" y="506" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="IBookingDB" style="endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1105" y="264" as="sourcePoint"/>
+            <mxPoint x="1210" y="264" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" value="ILogWriter" style="endArrow=none;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1105" y="506" as="sourcePoint"/>
+            <mxPoint x="1210" y="506" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="181.0" y="411" as="sourcePoint"/>
+            <mxPoint x="181.0" y="509" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="567.5" y="305" as="sourcePoint"/>
+            <mxPoint x="567.5" y="209" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="967.5" y="205" as="sourcePoint"/>
+            <mxPoint x="967.5" y="137" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="" style="startArrow=none;endArrow=open;endFill=0;endSize=10;html=1;strokeColor=#000000;fontFamily=Arial;fontSize=12;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="967.5" y="323" as="sourcePoint"/>
+            <mxPoint x="967.5" y="451" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
